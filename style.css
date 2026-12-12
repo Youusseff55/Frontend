@@ -1,0 +1,332 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f4f4f5;
+    color: #18181b;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+}
+
+
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 18px 8%;
+    background-color: #111827;
+    color: #ffffff;
+    border-bottom: 3px solid #dc2626;
+}
+
+.navbar h2 span {
+    color: #ef4444;
+}
+
+.nav-links {
+    display: flex;
+    gap: 20px;
+    flex-wrap: wrap;
+}
+
+.navbar a {
+    color: #e5e7eb;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 15px;
+}
+
+.navbar a:hover {
+    color: #ef4444;
+}
+
+
+.hero {
+    background: linear-gradient(135deg, #111827, #1f2937);
+    color: #ffffff;
+    text-align: center;
+    padding: 70px 20px;
+}
+
+.hero h1 {
+    font-size: 38px;
+    margin-bottom: 12px;
+}
+
+.hero p {
+    font-size: 17px;
+    color: #d1d5db;
+    margin-bottom: 24px;
+}
+
+.hero-btn {
+    display: inline-block;
+    background-color: #dc2626;
+    color: #ffffff;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: bold;
+}
+
+.hero-btn:hover {
+    background-color: #b91c1c;
+}
+
+
+.services-section {
+    padding: 50px 8%;
+    text-align: center;
+}
+
+.services-section h2 {
+    color: #111827;
+    font-size: 28px;
+    margin-bottom: 8px;
+}
+
+.section-description {
+    color: #52525b;
+    margin-bottom: 22px;
+}
+
+
+button {
+    background-color: #111827;
+    color: #ffffff;
+    padding: 11px 20px;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 600;
+}
+
+button:hover {
+    background-color: #dc2626;
+}
+
+button:disabled {
+    background-color: #71717a;
+    cursor: not-allowed;
+}
+
+.btn-danger {
+    background-color: #dc2626;
+}
+
+.btn-danger:hover {
+    background-color: #991b1b;
+}
+
+
+.services-container {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+    gap: 20px;
+    max-width: 1100px;
+    margin: 28px auto 0;
+    text-align: left;
+}
+
+.placeholder {
+    color: #71717a;
+    text-align: center;
+    grid-column: 1 / -1;
+}
+
+.placeholder a {
+    color: #dc2626;
+    font-weight: bold;
+}
+
+.service-card {
+    background-color: #ffffff;
+    padding: 22px;
+    border-radius: 8px;
+    border: 1px solid #e4e4e7;
+    border-top: 4px solid #dc2626;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+}
+
+.service-card h3 {
+    color: #111827;
+    font-size: 19px;
+    margin-bottom: 12px;
+    text-transform: capitalize;
+}
+
+.service-card p {
+    color: #52525b;
+    margin: 7px 0;
+    font-size: 14px;
+}
+
+.service-card .capitalize {
+    text-transform: capitalize;
+}
+
+.service-card .price {
+    color: #dc2626;
+    font-size: 21px;
+    font-weight: bold;
+    margin-top: 14px;
+}
+
+.card-actions {
+    margin-top: 14px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.card-actions input,
+.card-actions select {
+    width: 100%;
+    padding: 8px 10px;
+    border: 1px solid #d4d4d8;
+    border-radius: 6px;
+    font-size: 14px;
+    background-color: #ffffff;
+}
+
+
+.error {
+    color: #dc2626;
+    text-align: center;
+    grid-column: 1 / -1;
+    font-size: 14px;
+}
+
+.success-msg {
+    color: #15803d;
+    font-weight: 600;
+    font-size: 14px;
+}
+
+
+.container {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 20px;
+}
+
+.form-card {
+    background: #ffffff;
+    width: 100%;
+    max-width: 430px;
+    padding: 32px;
+    border-radius: 8px;
+    border: 1px solid #e4e4e7;
+    border-top: 4px solid #dc2626;
+    box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+}
+
+.booking-form-card {
+    margin: 0 auto;
+    text-align: left;
+}
+
+.form-card h2 {
+    color: #111827;
+    margin-bottom: 20px;
+    text-align: center;
+}
+
+.input-group {
+    margin-bottom: 15px;
+}
+
+.input-group label {
+    display: block;
+    margin-bottom: 6px;
+    font-weight: 600;
+    color: #18181b;
+    font-size: 14px;
+}
+
+.input-group input,
+.input-group select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #d4d4d8;
+    border-radius: 6px;
+    font-size: 15px;
+    background-color: #ffffff;
+}
+
+.input-group input:focus,
+.input-group select:focus {
+    outline: none;
+    border-color: #dc2626;
+}
+
+.input-group .error {
+    display: block;
+    text-align: left;
+    font-size: 13px;
+    margin-top: 4px;
+    min-height: 16px;
+}
+
+.form-card button[type="submit"] {
+    width: 100%;
+    margin-top: 4px;
+}
+
+.switch {
+    margin-top: 16px;
+    text-align: center;
+    font-size: 14px;
+    color: #52525b;
+}
+
+.switch a {
+    color: #dc2626;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.home-card {
+    text-align: center;
+}
+
+.home-card button {
+    margin: 8px 4px 0;
+}
+
+/* Footer */
+footer {
+    background-color: #111827;
+    color: #9ca3af;
+    text-align: center;
+    padding: 20px;
+    margin-top: auto;
+}
+
+@media (max-width: 600px) {
+    .hero h1 {
+        font-size: 28px;
+    }
+
+    .navbar {
+        flex-direction: column;
+        gap: 12px;
+        padding: 16px 5%;
+    }
+
+    .services-section {
+        padding: 35px 5%;
+    }
+}

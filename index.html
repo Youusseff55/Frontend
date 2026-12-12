@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AutoCare | Car Maintenance & Repair</title>
+    <link rel="stylesheet" href="style.css?v=10">
+</head>
+
+<body>
+
+    <nav class="navbar">
+        <h2>Auto<span>Care</span></h2>
+        <div class="nav-links">
+            <a href="#services" onclick="getServices()">Our Services</a>
+            <a href="#book">Book Appointment</a>
+            <a href="home.html">My Account</a>
+            <a href="login.html">Login</a>
+            <a href="signup.html">Sign Up</a>
+        </div>
+    </nav>
+
+    <header class="hero">
+        <h1>Reliable Care for Every Mile</h1>
+        <p>Explore our certified car maintenance and repair services.</p>
+        <a href="#services" class="hero-btn" onclick="getServices()">Explore Services</a>
+    </header>
+
+    <section id="services" class="services-section">
+        <h2>Our Available Services</h2>
+        <p class="section-description">
+            Browse our workshop services, durations, and weekly schedules.
+        </p>
+
+        <button type="button" onclick="getServices()">Refresh Services</button>
+        <button type="button" onclick="getLastViewed()" style="margin-left:8px;">Last Viewed Service</button>
+        <p id="lastViewedText" class="section-description" style="margin-top:12px;"></p>
+
+        <div id="result" class="services-container">
+            <p class="placeholder">Loading services...</p>
+        </div>
+    </section>
+
+    <section id="book" class="services-section">
+        <h2>Book an Appointment</h2>
+        <p class="section-description">
+            Choose a service, check available time slots for your date, and confirm your booking.
+        </p>
+
+        <form id="bookingForm" class="form-card booking-form-card" novalidate>
+            <div class="input-group">
+                <label for="bookServiceId">Service</label>
+                <select id="bookServiceId" required>
+                    <option value="">Select a service...</option>
+                </select>
+            </div>
+
+            <div class="input-group">
+                <label for="bookCarModel">Car Model</label>
+                <input type="text" id="bookCarModel" placeholder="e.g. Honda Civic 2021" required />
+            </div>
+
+            <div class="input-group">
+                <label for="bookPlateNumber">Plate Number</label>
+                <input type="text" id="bookPlateNumber" placeholder="e.g. XYZ 9876" required />
+            </div>
+
+            <div class="input-group">
+                <label for="bookDate">Appointment Date</label>
+                <input type="date" id="bookDate" required />
+            </div>
+
+            <button type="button" onclick="checkAvailableSlots()" style="width:100%; margin-bottom:12px;">
+                Check Available Slots
+            </button>
+            <p id="slotsInfo" class="section-description" style="margin-bottom:12px;"></p>
+
+            <div class="input-group">
+                <label for="bookTimeSlot">Time Slot</label>
+                <select id="bookTimeSlot" required>
+                    <option value="09:00">09:00</option>
+                    <option value="11:00">11:00</option>
+                    <option value="13:00">13:00</option>
+                    <option value="15:00">15:00</option>
+                    <option value="17:00">17:00</option>
+                </select>
+            </div>
+
+            <span class="error" id="bookErr" style="display:block; margin-bottom:10px;"></span>
+            <p id="bookSuccess" class="success-msg" style="margin-bottom:10px;"></p>
+
+            <button type="submit" id="bookBtn">Confirm Booking</button>
+        </form>
+    </section>
+
+    <footer>
+        <p>© 2026 AutoCare Service Center. All rights reserved.</p>
+    </footer>
+
+    <script src="config.js?v=10"></script>
+    <script src="script.js?v=10"></script>
+
+</body>
+</html>
