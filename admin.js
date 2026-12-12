@@ -127,7 +127,7 @@ async function assignMechanic(bookingId) {
   }
 }
 
-// 2. SERVICES (GET, POST, PUT, DELETE)
+
 async function loadAdminServices() {
   const container = document.getElementById("adminServicesList");
   container.innerHTML = '<p class="placeholder">Loading services...</p>';
@@ -259,7 +259,7 @@ async function deleteService(serviceId) {
   }
 }
 
-// 3. MECHANICS (POST, GET all, GET /available?date&time_slot, DELETE)
+
 function renderMechanics(mechanics) {
   const container = document.getElementById("adminMechanicsList");
   if (!mechanics || mechanics.length === 0) {
@@ -402,7 +402,7 @@ async function deleteMechanic(mechanicId) {
   }
 }
 
-// 4. USERS (GET, PUT role, DELETE)
+
 async function loadAdminUsers() {
   const container = document.getElementById("adminUsersList");
   container.innerHTML = '<p class="placeholder">Loading users...</p>';
