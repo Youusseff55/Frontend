@@ -1,0 +1,194 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>My Account | AutoCare</title>
+  <link rel="stylesheet" href="style.css?v=10" />
+</head>
+<body>
+
+<nav class="navbar">
+  <h2>Auto<span>Care</span></h2>
+  <div class="nav-links">
+    <a href="index.html#services">Services</a>
+    <a href="index.html#book">Book Appointment</a>
+  </div>
+</nav>
+
+<div class="container" style="min-height:auto; flex-direction:column; gap:30px; padding:40px 20px;">
+  <div class="form-card home-card">
+    <h2 id="welcomeText">Loading...</h2>
+    <p id="roleText" class="section-description"></p>
+
+    <div class="input-group" style="text-align:left; margin-top:16px;">
+      <label for="newUsername">Update Username</label>
+      <input type="text" id="newUsername" placeholder="Enter new username" />
+    </div>
+    <button type="button" onclick="updateUsername()" style="width:100%; margin-bottom:10px;">Save Username</button>
+    <p id="profileMsg" class="success-msg" style="margin-bottom:10px;"></p>
+
+    <button onclick="window.location.href='index.html#services'">Browse Services</button>
+    <button onclick="window.location.href='index.html#book'">New Booking</button>
+    <button id="logoutBtn" style="display:none">Logout</button>
+  </div>
+
+  <div style="width:100%; max-width:1050px;">
+    <h2 style="text-align:center; color:#111827; margin-bottom:14px;">My Bookings</h2>
+    <div id="bookingsContainer" class="services-container">
+      <p class="placeholder">Loading bookings...</p>
+    </div>
+  </div>
+</div>
+
+<footer>
+  <p>© 2026 AutoCare Service Center. All rights reserved.</p>
+</footer>
+
+<script src="config.js?v=10"></script>
+<script>
+  const welcomeText = document.getElementById("welcomeText");
+  const roleText = document.getElementById("roleText");
+  const logoutBtn = document.getElementById("logoutBtn");
+  const bookingsContainer = document.getElementById("bookingsContainer");
+  let currentUserId = null;
+
+  async function loadUser() {
+    try {
+      const res = await fetch(`${API}/auth/me`, {
+        method: "GET",
+        credentials: "include"
+      });
+
+      if (res.status === 401) {
+        window.location.href = "login.html";
+        return;
+      }
+
+      const data = await res.json();
+      const user = data.user;
+      const role = String(user.ROLE || "").trim().toLowerCase();
+
+      if (role === "admin") {
+        window.location.href = "admin.html";
+        return;
+      }
+      if (role === "mechanic") {
+        window.location.href = "mechanic.html";
+        return;
+      }
+
+      currentUserId = user.ID;
+      welcomeText.textContent = "Welcome " + user.USERNAME;
+      roleText.textContent = user.EMAIL + " (" + user.ROLE + ")";
+      document.getElementById("newUsername").value = user.USERNAME;
+      logoutBtn.style.display = "inline-block";
+
+      loadMyBookings();
+    } catch (err) {
+      welcomeText.textContent = "Cannot connect to server";
+    }
+  }
+
+  async function updateUsername() {
+    const username = document.getElementById("newUsername").value.trim();
+    const profileMsg = document.getElementById("profileMsg");
+    profileMsg.innerText = "";
+
+    if (!username) {
+      alert("Username cannot be empty.");
+      return;
+    }
+
+    try {
+      const res = await fetch(`${API}/users/${currentUserId}`, {
+        method: "PUT",
+        headers: { "Content-Type": "application/json" },
+        credentials: "include",
+        body: JSON.stringify({ username })
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        welcomeText.textContent = "Welcome " + username;
+        profileMsg.innerText = data.message || "Username updated!";
+      } else {
+        alert(data.message || "Could not update username");
+      }
+    } catch (err) {
+      alert("Cannot connect to server.");
+    }
+  }
+
+  async function loadMyBookings() {
+    try {
+      const res = await fetch(`${API}/bookings/my-bookings`, {
+        method: "GET",
+        credentials: "include"
+      });
+
+      const data = await res.json().catch(() => ({}));
+
+      if (!res.ok) {
+        bookingsContainer.innerHTML = `<p class="error">${esc(data.message || "Failed to load bookings")}</p>`;
+        return;
+      }
+
+      const bookings = data.data || [];
+      if (bookings.length === 0) {
+        bookingsContainer.innerHTML = '<p class="placeholder">No bookings found.</p>';
+        return;
+      }
+
+      bookingsContainer.innerHTML = "";
+      bookings.forEach(b => {
+        const bookingId = Number(b.BOOKING_ID);
+        const canCancel = b.STATUS === "Pending" || b.STATUS === "Confirmed";
+        const card = document.createElement("div");
+        card.className = "service-card";
+        card.innerHTML = `
+          <h3>Booking #${esc(bookingId)}</h3>
+          <p><strong>Service:</strong> ${esc(b.SERVICE_NAME)} (${esc(b.CATEGORY)})</p>
+          <p><strong>Price:</strong> ${Number(b.PRICE).toFixed(2)} EGP</p>
+          <p><strong>Car:</strong> ${esc(b.CAR_MODEL)} (${esc(b.PLATE_NUMBER)})</p>
+          <p><strong>Date & Slot:</strong> ${esc(b.APPOINTMENT_DATE)} at ${esc(b.TIME_SLOT)}</p>
+          <p><strong>Mechanic:</strong> ${esc(b.MECHANIC_NAME || "Unassigned")}</p>
+          <p><strong>Status:</strong> ${esc(b.STATUS)}</p>
+          ${canCancel
+            ? `<button type="button" class="btn-danger" onclick="cancelBooking(${bookingId})" style="margin-top:12px; width:100%;">Cancel Booking</button>`
+            : ""}
+        `;
+        bookingsContainer.appendChild(card);
+      });
+    } catch (err) {
+      bookingsContainer.innerHTML = '<p class="error">Cannot connect to server.</p>';
+    }
+  }
+
+  async function cancelBooking(bookingId) {
+    try {
+      const res = await fetch(`${API}/bookings/${bookingId}/cancel`, {
+        method: "PUT",
+        credentials: "include"
+      });
+
+      const data = await res.json().catch(() => ({}));
+      if (res.ok) {
+        loadMyBookings();
+      } else {
+        alert(data.message || "Could not cancel booking");
+      }
+    } catch (err) {
+      alert("Cannot connect to server.");
+    }
+  }
+
+  logoutBtn.addEventListener("click", async () => {
+    await fetch(`${API}/auth/logout`, { method: "POST", credentials: "include" });
+    window.location.href = "login.html";
+  });
+
+  loadUser();
+</script>
+</body>
+</html>
