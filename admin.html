@@ -1,0 +1,163 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | AutoCare</title>
+  <link rel="stylesheet" href="style.css?v=10" />
+</head>
+<body>
+
+<nav class="navbar">
+  <h2>Auto<span>Care</span> Admin</h2>
+  <div class="nav-links">
+    <a href="#adminBookings">Bookings</a>
+    <a href="#adminServices">Services</a>
+    <a href="#adminMechanics">Mechanics</a>
+    <a href="#adminUsers">Users</a>
+    <a href="index.html">Public Site</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+</nav>
+
+<header class="hero" style="padding:45px 20px;">
+  <h1 id="adminWelcome">Admin Dashboard</h1>
+  <p>Manage bookings, assign mechanics, update services, and manage users.</p>
+</header>
+
+<!-- 1. All Bookings -->
+<section id="adminBookings" class="services-section">
+  <h2>All Bookings</h2>
+  <p class="section-description">Select an active mechanic to assign and confirm a booking.</p>
+  <button type="button" onclick="loadAdminData()">Refresh All Data</button>
+
+  <div id="adminBookingsList" class="services-container">
+    <p class="placeholder">Loading bookings...</p>
+  </div>
+</section>
+
+<!-- 2. Manage Services -->
+<section id="adminServices" class="services-section">
+  <h2>Manage Services</h2>
+  <p class="section-description">Add a new service, edit price or days, or deactivate an existing service.</p>
+
+  <form id="addServiceForm" class="form-card booking-form-card" style="margin-bottom:30px;" novalidate>
+    <h2>Add New Service</h2>
+
+    <div class="input-group">
+      <label for="srvName">Service Name</label>
+      <input type="text" id="srvName" placeholder="e.g. Brake Pad Replacement" required />
+    </div>
+
+    <div class="input-group">
+      <label for="srvCategory">Category</label>
+      <input type="text" id="srvCategory" placeholder="e.g. brakes" required />
+    </div>
+
+    <div class="input-group">
+      <label for="srvPrice">Price (EGP)</label>
+      <input type="number" id="srvPrice" min="1" placeholder="e.g. 850" required />
+    </div>
+
+    <div class="input-group">
+      <label for="srvDuration">Duration (Hours)</label>
+      <input type="number" id="srvDuration" step="0.5" min="0.5" placeholder="e.g. 1.5" required />
+    </div>
+
+    <div class="input-group">
+      <label for="srvDays">Available Days (Sun, Mon, Tue, Wed, Thu, Fri, Sat)</label>
+      <input type="text" id="srvDays" placeholder="e.g. Mon,Wed,Fri" required />
+    </div>
+
+    <span class="error" id="srvErr" style="display:block; margin-bottom:10px;"></span>
+    <p id="srvSuccess" class="success-msg" style="margin-bottom:10px;"></p>
+
+    <button type="submit">Add Service</button>
+  </form>
+
+  <div id="adminServicesList" class="services-container">
+    <p class="placeholder">Loading services...</p>
+  </div>
+</section>
+
+<!-- 3. Manage Mechanics -->
+<section id="adminMechanics" class="services-section">
+  <h2>Manage Mechanics</h2>
+  <p class="section-description">Create a new mechanic account or check which mechanics are free at a date & time slot.</p>
+
+  <form id="addMechanicForm" class="form-card booking-form-card" style="margin-bottom:24px;" novalidate>
+    <h2>Add Mechanic</h2>
+
+    <div class="input-group">
+      <label for="mechUsername">Username</label>
+      <input type="text" id="mechUsername" placeholder="e.g. Ahmed Mechanic" required />
+    </div>
+
+    <div class="input-group">
+      <label for="mechEmail">Email</label>
+      <input type="email" id="mechEmail" placeholder="e.g. ahmed@autocare.com" required />
+    </div>
+
+    <div class="input-group">
+      <label for="mechPassword">Password</label>
+      <input type="password" id="mechPassword" placeholder="8+ chars, upper, lower, number & symbol" required />
+    </div>
+
+    <div class="input-group">
+      <label for="mechPhone">Phone</label>
+      <input type="text" id="mechPhone" placeholder="e.g. 01012345678" required />
+    </div>
+
+    <div class="input-group">
+      <label for="mechExp">Experience (Years)</label>
+      <input type="number" id="mechExp" min="0" placeholder="e.g. 5" required />
+    </div>
+
+    <span class="error" id="mechErr" style="display:block; margin-bottom:10px;"></span>
+    <p id="mechSuccess" class="success-msg" style="margin-bottom:10px;"></p>
+
+    <button type="submit">Create Mechanic</button>
+  </form>
+
+  <div class="form-card booking-form-card" style="margin-bottom:20px;">
+    <h2 style="font-size:18px;">Check Available Mechanics</h2>
+    <div class="input-group">
+      <label for="filterMechDate">Date</label>
+      <input type="date" id="filterMechDate" />
+    </div>
+    <div class="input-group">
+      <label for="filterMechSlot">Time Slot</label>
+      <select id="filterMechSlot">
+        <option value="09:00">09:00</option>
+        <option value="11:00">11:00</option>
+        <option value="13:00">13:00</option>
+        <option value="15:00">15:00</option>
+        <option value="17:00">17:00</option>
+      </select>
+    </div>
+    <button type="button" onclick="loadAvailableMechanics()" style="width:100%; margin-bottom:8px;">Check Available Mechanics</button>
+    <button type="button" onclick="loadAdminMechanics()" style="width:100%;">Show All Mechanics</button>
+  </div>
+
+  <div id="adminMechanicsList" class="services-container">
+    <p class="placeholder">Loading mechanics...</p>
+  </div>
+</section>
+
+<!-- 4. Manage Users -->
+<section id="adminUsers" class="services-section">
+  <h2>Registered Users</h2>
+  <button type="button" onclick="loadAdminUsers()">Refresh Users</button>
+  <div id="adminUsersList" class="services-container">
+    <p class="placeholder">Loading users...</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 AutoCare Service Center. All rights reserved.</p>
+</footer>
+
+<script src="config.js?v=10"></script>
+<script src="admin.js?v=10"></script>
+</body>
+</html>

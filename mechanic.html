@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Mechanic Dashboard | AutoCare</title>
+  <link rel="stylesheet" href="style.css?v=10" />
+</head>
+<body>
+
+<nav class="navbar">
+  <h2>Auto<span>Care</span> Mechanic</h2>
+  <div class="nav-links">
+    <a href="#assignedJobs">My Assigned Jobs</a>
+    <a href="index.html">Public Site</a>
+    <a href="#" onclick="logout()">Logout</a>
+  </div>
+</nav>
+
+<header class="hero" style="padding:45px 20px;">
+  <h1 id="mechanicWelcome">Mechanic Dashboard</h1>
+  <p>View your assigned service bookings and update repair progress.</p>
+</header>
+
+<section id="assignedJobs" class="services-section">
+  <h2>Assigned Bookings</h2>
+  <p class="section-description">Update job status to In Progress or Completed.</p>
+  <button type="button" onclick="loadMechanicBookings()">Refresh Jobs</button>
+
+  <div id="mechanicBookingsList" class="services-container">
+    <p class="placeholder">Loading assigned bookings...</p>
+  </div>
+</section>
+
+<footer>
+  <p>© 2026 AutoCare Service Center. All rights reserved.</p>
+</footer>
+
+<script src="config.js?v=10"></script>
+<script src="mechanic.js?v=10"></script>
+</body>
+</html>
